@@ -2,6 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../data/student_faq.dart';
 import '../../services/academix_api.dart';
+import '../../widgets/student/profile_avatar.dart';
+
+const _team = [
+  (name: 'Eliud', role: 'Desarrollador y tester', avatarId: 'pixel'),
+  (
+    name: 'Marco Antonio',
+    role: 'Líder del equipo y desarrollador',
+    avatarId: 'nova',
+  ),
+  (name: 'Santiago', role: 'Analista', avatarId: 'buho'),
+  (name: 'Amaury', role: 'Desarrollador y tester', avatarId: 'rover'),
+];
 
 class HelpScreen extends StatelessWidget {
   const HelpScreen({super.key, this.initialIndex = 0});
@@ -35,6 +47,46 @@ class HelpScreen extends StatelessWidget {
                 'Academix conecta a estudiantes, instructores e instituciones en un espacio de aprendizaje. Explora cursos, aprende a tu ritmo y sigue tu progreso desde la web o tu dispositivo móvil.',
                 style: TextStyle(height: 1.7),
               ),
+              const SizedBox(height: 32),
+              Semantics(
+                header: true,
+                child: Text(
+                  'Conoce al Equipo',
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
+              ),
+              const SizedBox(height: 12),
+              for (final member in _team)
+                Card(
+                  margin: const EdgeInsets.only(bottom: 12),
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Row(
+                      children: [
+                        ExcludeSemantics(
+                          child: ProfileAvatar(
+                            avatarId: member.avatarId,
+                            name: member.name,
+                            diameter: 48,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                member.name,
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                              Text(member.role),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
             ],
           ),
           ListView(
